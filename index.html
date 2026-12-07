@@ -1,0 +1,2135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>CA Final Tracker • Dec 2026 – Feb 2027</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #e0e7ff 0%, #f0f9ff 45%, #fae8ff 100%);
+      --surface-bg: rgba(255, 255, 255, 0.68);
+      --surface-strong: rgba(255, 255, 255, 0.86);
+      --surface-border: rgba(255, 255, 255, 0.65);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent-primary: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.12);
+      --shadow-card: 0 10px 30px -5px rgba(15, 23, 42, 0.08);
+      --blur-amount: blur(18px);
+      --pill-idle-bg: rgba(255, 255, 255, 0.55);
+      --pill-idle-border: rgba(148, 163, 184, 0.35);
+      --countdown-bg: rgba(255, 255, 255, 0.78);
+    }
+
+    /* THEME 1: iOS Clean Glass (Low-glare frosted glassmorphism) */
+    [data-theme="ios-glass"][data-mode="light"] {
+      --bg-gradient: radial-gradient(circle at 12% 15%, #dbeafe 0%, transparent 45%),
+                     radial-gradient(circle at 88% 20%, #fce7f3 0%, transparent 45%),
+                     radial-gradient(circle at 50% 90%, #e0f2fe 0%, #f4f6fb 100%);
+      --surface-bg: rgba(255, 255, 255, 0.66);
+      --surface-strong: rgba(255, 255, 255, 0.88);
+      --surface-border: rgba(255, 255, 255, 0.78);
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent-primary: #007aff;
+      --accent-soft: rgba(0, 122, 255, 0.12);
+      --shadow-card: 0 10px 30px -6px rgba(15, 23, 42, 0.08);
+      --blur-amount: blur(20px);
+      --pill-idle-bg: rgba(255, 255, 255, 0.62);
+      --pill-idle-border: rgba(148, 163, 184, 0.35);
+      --countdown-bg: rgba(255, 255, 255, 0.80);
+    }
+    [data-theme="ios-glass"][data-mode="dark"] {
+      --bg-gradient: radial-gradient(circle at 15% 12%, #172033 0%, transparent 48%),
+                     radial-gradient(circle at 85% 18%, #1e1b2e 0%, transparent 48%),
+                     linear-gradient(180deg, #10141d 0%, #0c0f16 100%);
+      --surface-bg: rgba(22, 27, 36, 0.78);
+      --surface-strong: rgba(28, 34, 46, 0.90);
+      --surface-border: rgba(255, 255, 255, 0.08);
+      --text-primary: #e2e8f0;
+      --text-secondary: #cbd5e1;
+      --text-muted: #8b9bb4;
+      --accent-primary: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --shadow-card: 0 12px 32px -8px rgba(0, 0, 0, 0.45);
+      --blur-amount: blur(20px);
+      --pill-idle-bg: rgba(30, 37, 50, 0.72);
+      --pill-idle-border: rgba(255, 255, 255, 0.09);
+      --countdown-bg: rgba(18, 22, 30, 0.86);
+    }
+
+    /* THEME 2: Midnight Slate (Ergonomic matte study theme) */
+    [data-theme="midnight-slate"][data-mode="light"] {
+      --bg-gradient: linear-gradient(180deg, #eef2f6 0%, #e2e8f0 100%);
+      --surface-bg: rgba(248, 250, 252, 0.92);
+      --surface-strong: #ffffff;
+      --surface-border: #cbd5e1;
+      --text-primary: #1e293b;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent-primary: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.12);
+      --shadow-card: 0 6px 20px -4px rgba(15, 23, 42, 0.06);
+      --blur-amount: blur(8px);
+      --pill-idle-bg: #f1f5f9;
+      --pill-idle-border: #cbd5e1;
+      --countdown-bg: rgba(248, 250, 252, 0.95);
+    }
+    [data-theme="midnight-slate"][data-mode="dark"] {
+      --bg-gradient: linear-gradient(180deg, #131720 0%, #0e1118 100%);
+      --surface-bg: #191e29;
+      --surface-strong: #202634;
+      --surface-border: #2a3242;
+      --text-primary: #dce3ec;
+      --text-secondary: #a8b3c4;
+      --text-muted: #7c899e;
+      --accent-primary: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --shadow-card: 0 8px 24px -6px rgba(0, 0, 0, 0.45);
+      --blur-amount: blur(0px);
+      --pill-idle-bg: #222938;
+      --pill-idle-border: #313b4f;
+      --countdown-bg: rgba(21, 26, 36, 0.95);
+    }
+
+    /* THEME 3: Warm Paper / Kindle Sepia (Anti-fatigue reading comfort) */
+    [data-theme="warm-paper"][data-mode="light"] {
+      --bg-gradient: linear-gradient(180deg, #f7f3e8 0%, #efe8d5 100%);
+      --surface-bg: rgba(253, 250, 242, 0.92);
+      --surface-strong: #fdfbf5;
+      --surface-border: #dfd6c0;
+      --text-primary: #2c251d;
+      --text-secondary: #574b3c;
+      --text-muted: #7d6f5d;
+      --accent-primary: #b45309;
+      --accent-soft: rgba(180, 83, 9, 0.12);
+      --shadow-card: 0 6px 20px -4px rgba(44, 37, 29, 0.07);
+      --blur-amount: blur(6px);
+      --pill-idle-bg: #f5efe0;
+      --pill-idle-border: #d6cbb2;
+      --countdown-bg: rgba(251, 247, 237, 0.95);
+    }
+    [data-theme="warm-paper"][data-mode="dark"] {
+      --bg-gradient: linear-gradient(180deg, #1a1613 0%, #13100e 100%);
+      --surface-bg: #221d19;
+      --surface-strong: #2a241f;
+      --surface-border: #383029;
+      --text-primary: #e6dfd5;
+      --text-secondary: #bfb5a7;
+      --text-muted: #8f8477;
+      --accent-primary: #d97706;
+      --accent-soft: rgba(217, 119, 6, 0.16);
+      --shadow-card: 0 8px 24px -6px rgba(0, 0, 0, 0.5);
+      --blur-amount: blur(0px);
+      --pill-idle-bg: #2c2620;
+      --pill-idle-border: #3f362e;
+      --countdown-bg: rgba(28, 24, 20, 0.95);
+    }
+
+    /* THEME 4: Nord Frost (Calm arctic blue-gray) */
+    [data-theme="nord-frost"][data-mode="light"] {
+      --bg-gradient: linear-gradient(135deg, #eceff4 0%, #e5e9f0 100%);
+      --surface-bg: rgba(248, 250, 252, 0.88);
+      --surface-strong: #ffffff;
+      --surface-border: #d8dee9;
+      --text-primary: #2e3440;
+      --text-secondary: #434c5e;
+      --text-muted: #616e88;
+      --accent-primary: #5e81ac;
+      --accent-soft: rgba(94, 129, 172, 0.14);
+      --shadow-card: 0 8px 22px -6px rgba(46, 52, 64, 0.08);
+      --blur-amount: blur(10px);
+      --pill-idle-bg: #e5e9f0;
+      --pill-idle-border: #cbd3e1;
+      --countdown-bg: rgba(244, 246, 250, 0.94);
+    }
+    [data-theme="nord-frost"][data-mode="dark"] {
+      --bg-gradient: linear-gradient(135deg, #242933 0%, #1d212a 100%);
+      --surface-bg: rgba(46, 52, 64, 0.82);
+      --surface-strong: #343b49;
+      --surface-border: rgba(216, 222, 233, 0.1);
+      --text-primary: #e5e9f0;
+      --text-secondary: #d8dee9;
+      --text-muted: #9aa5b8;
+      --accent-primary: #88c0d0;
+      --accent-soft: rgba(136, 192, 208, 0.16);
+      --shadow-card: 0 10px 26px -6px rgba(0, 0, 0, 0.45);
+      --blur-amount: blur(12px);
+      --pill-idle-bg: #3b4252;
+      --pill-idle-border: #4c566a;
+      --countdown-bg: rgba(36, 41, 51, 0.92);
+    }
+
+    /* THEME 5: Sage Botanical (Soothing muted eucalyptus & moss) */
+    [data-theme="sage-botanical"][data-mode="light"] {
+      --bg-gradient: linear-gradient(135deg, #eef4f0 0%, #e4ede7 100%);
+      --surface-bg: rgba(250, 253, 251, 0.88);
+      --surface-strong: #ffffff;
+      --surface-border: #cfe0d5;
+      --text-primary: #1b2e24;
+      --text-secondary: #345243;
+      --text-muted: #5c7a6b;
+      --accent-primary: #2f7d5b;
+      --accent-soft: rgba(47, 125, 91, 0.13);
+      --shadow-card: 0 8px 22px -6px rgba(27, 46, 36, 0.07);
+      --blur-amount: blur(12px);
+      --pill-idle-bg: #e7f0ea;
+      --pill-idle-border: #c5d9cc;
+      --countdown-bg: rgba(246, 251, 248, 0.94);
+    }
+    [data-theme="sage-botanical"][data-mode="dark"] {
+      --bg-gradient: linear-gradient(135deg, #131c18 0%, #0e1512 100%);
+      --surface-bg: rgba(25, 36, 31, 0.84);
+      --surface-strong: #202e28;
+      --surface-border: rgba(167, 212, 189, 0.1);
+      --text-primary: #dce8e1;
+      --text-secondary: #b0c7ba;
+      --text-muted: #7f9c8d;
+      --accent-primary: #52b788;
+      --accent-soft: rgba(82, 183, 136, 0.16);
+      --shadow-card: 0 10px 26px -6px rgba(0, 0, 0, 0.45);
+      --blur-amount: blur(12px);
+      --pill-idle-bg: #22312b;
+      --pill-idle-border: #31453d;
+      --countdown-bg: rgba(19, 28, 24, 0.92);
+    }
+
+    /* THEME 6: Lavender Mist (Soft twilight violet-gray) */
+    [data-theme="lavender-mist"][data-mode="light"] {
+      --bg-gradient: linear-gradient(135deg, #f3f1f9 0%, #eae6f5 100%);
+      --surface-bg: rgba(252, 251, 255, 0.88);
+      --surface-strong: #ffffff;
+      --surface-border: #dcd5ee;
+      --text-primary: #241e38;
+      --text-secondary: #463c66;
+      --text-muted: #6e638f;
+      --accent-primary: #6d4aff;
+      --accent-soft: rgba(109, 74, 255, 0.12);
+      --shadow-card: 0 8px 22px -6px rgba(36, 30, 56, 0.07);
+      --blur-amount: blur(12px);
+      --pill-idle-bg: #ede9f7;
+      --pill-idle-border: #d3cbe8;
+      --countdown-bg: rgba(249, 247, 254, 0.94);
+    }
+    [data-theme="lavender-mist"][data-mode="dark"] {
+      --bg-gradient: linear-gradient(135deg, #171522 0%, #110f1a 100%);
+      --surface-bg: rgba(30, 27, 44, 0.84);
+      --surface-strong: #262238;
+      --surface-border: rgba(196, 181, 253, 0.1);
+      --text-primary: #e4e0f2;
+      --text-secondary: #bdb5d9;
+      --text-muted: #8b82ad;
+      --accent-primary: #a78bfa;
+      --accent-soft: rgba(167, 139, 250, 0.16);
+      --shadow-card: 0 10px 26px -6px rgba(0, 0, 0, 0.45);
+      --blur-amount: blur(12px);
+      --pill-idle-bg: #29253b;
+      --pill-idle-border: #3a3452;
+      --countdown-bg: rgba(23, 21, 34, 0.92);
+    }
+
+    /* THEME 7: Classic Minimal (Clean monochrome Notion/Apple style) */
+    [data-theme="minimal"][data-mode="light"] {
+      --bg-gradient: linear-gradient(180deg, #fafafa 0%, #f4f4f5 100%);
+      --surface-bg: #ffffff;
+      --surface-strong: #ffffff;
+      --surface-border: #e4e4e7;
+      --text-primary: #18181b;
+      --text-secondary: #3f3f46;
+      --text-muted: #71717a;
+      --accent-primary: #27272a;
+      --accent-soft: rgba(39, 39, 42, 0.08);
+      --shadow-card: 0 4px 14px -2px rgba(0, 0, 0, 0.04);
+      --blur-amount: blur(0px);
+      --pill-idle-bg: #f4f4f5;
+      --pill-idle-border: #d4d4d8;
+      --countdown-bg: rgba(255, 255, 255, 0.96);
+    }
+    [data-theme="minimal"][data-mode="dark"] {
+      --bg-gradient: linear-gradient(180deg, #141416 0%, #0f0f11 100%);
+      --surface-bg: #1c1c1f;
+      --surface-strong: #232327;
+      --surface-border: #2e2e33;
+      --text-primary: #e4e4e7;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --accent-primary: #d4d4d8;
+      --accent-soft: rgba(212, 212, 216, 0.12);
+      --shadow-card: 0 8px 20px -4px rgba(0, 0, 0, 0.5);
+      --blur-amount: blur(0px);
+      --pill-idle-bg: #26262b;
+      --pill-idle-border: #36363d;
+      --countdown-bg: rgba(22, 22, 25, 0.96);
+    }
+
+    /* THEME 8: Solar Amber (Warm golden-hour low-blue-light theme) */
+    [data-theme="solar-amber"][data-mode="light"] {
+      --bg-gradient: linear-gradient(135deg, #fdf8ee 0%, #f9eed8 100%);
+      --surface-bg: rgba(255, 252, 245, 0.90);
+      --surface-strong: #fffdf9;
+      --surface-border: #ecd9b4;
+      --text-primary: #2d2112;
+      --text-secondary: #5c4528;
+      --text-muted: #856944;
+      --accent-primary: #c2610c;
+      --accent-soft: rgba(194, 97, 12, 0.13);
+      --shadow-card: 0 8px 22px -6px rgba(45, 33, 18, 0.07);
+      --blur-amount: blur(10px);
+      --pill-idle-bg: #f8eed9;
+      --pill-idle-border: #e3cca1;
+      --countdown-bg: rgba(253, 248, 238, 0.94);
+    }
+    [data-theme="solar-amber"][data-mode="dark"] {
+      --bg-gradient: linear-gradient(135deg, #1b150f 0%, #14100b 100%);
+      --surface-bg: rgba(34, 27, 20, 0.86);
+      --surface-strong: #2b2219;
+      --surface-border: rgba(245, 194, 118, 0.12);
+      --text-primary: #ebe0d0;
+      --text-secondary: #c7b59b;
+      --text-muted: #948167;
+      --accent-primary: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.16);
+      --shadow-card: 0 10px 26px -6px rgba(0, 0, 0, 0.5);
+      --blur-amount: blur(10px);
+      --pill-idle-bg: #2e241b;
+      --pill-idle-border: #423427;
+      --countdown-bg: rgba(27, 21, 15, 0.94);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      min-height: 100vh;
+      margin: 0;
+      padding-bottom: env(safe-area-inset-bottom, 24px);
+      transition: background 0.35s ease, color 0.25s ease;
+    }
+
+    .glass-card {
+      background: var(--surface-bg);
+      backdrop-filter: var(--blur-amount);
+      -webkit-backdrop-filter: var(--blur-amount);
+      border: 1px solid var(--surface-border);
+      box-shadow: var(--shadow-card);
+      transition: background 0.3s ease, border-color 0.3s ease, transform 0.15s ease;
+    }
+
+    .glass-strong {
+      background: var(--surface-strong);
+      backdrop-filter: var(--blur-amount);
+      -webkit-backdrop-filter: var(--blur-amount);
+      border: 1px solid var(--surface-border);
+      box-shadow: var(--shadow-card);
+    }
+
+    .countdown-sticky {
+      background: var(--countdown-bg);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-bottom: 1px solid var(--surface-border);
+      box-shadow: 0 8px 28px -6px rgba(0, 0, 0, 0.14);
+      padding-top: max(8px, env(safe-area-inset-top));
+    }
+
+    .font-mono-timer {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Hide scrollbar for horizontal date strip */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .tap-btn {
+      transition: transform 0.12s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+      user-select: none;
+    }
+    .tap-btn:active {
+      transform: scale(0.95);
+    }
+
+    .pill-idle {
+      background: var(--pill-idle-bg);
+      border: 1.5px solid var(--pill-idle-border);
+      color: var(--text-primary);
+    }
+
+    /* Soothing low-glare adjustment for saturated badges/buttons in dark mode */
+    [data-mode="dark"] .subject-active-card {
+      filter: saturate(0.84) brightness(0.92);
+    }
+
+    /* Toast animation */
+    @keyframes slideUpFade {
+      from { opacity: 0; transform: translate(-50%, 16px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .toast-enter {
+      animation: slideUpFade 0.22s ease forwards;
+    }
+  </style>
+</head>
+<body data-theme="ios-glass" data-mode="light">
+
+  <!-- PERSISTENT TOP-CENTER LIVE COUNTDOWN TIMER -->
+  <header class="countdown-sticky sticky top-0 z-50 w-full px-3 py-2 sm:py-2.5">
+    <div class="max-w-4xl mx-auto flex flex-col items-center justify-center text-center">
+      <div class="flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.18em] opacity-80" style="color: var(--accent-primary);">
+        <span class="inline-block w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
+        <span>TARGET: 30 APRIL 2027 • EXAM COUNTDOWN</span>
+      </div>
+      <div id="countdownDisplay" class="font-mono-timer flex items-baseline justify-center gap-1.5 sm:gap-3 mt-0.5 select-none">
+        <div class="flex flex-col items-center">
+          <span id="cd-days" class="text-2xl sm:text-4xl md:text-5xl font-black tracking-tight leading-none">---</span>
+          <span class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider opacity-65 mt-0.5">Days</span>
+        </div>
+        <span class="text-xl sm:text-3xl md:text-4xl font-black opacity-40 -mt-3">:</span>
+        <div class="flex flex-col items-center">
+          <span id="cd-hours" class="text-2xl sm:text-4xl md:text-5xl font-black tracking-tight leading-none">--</span>
+          <span class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider opacity-65 mt-0.5">Hrs</span>
+        </div>
+        <span class="text-xl sm:text-3xl md:text-4xl font-black opacity-40 -mt-3">:</span>
+        <div class="flex flex-col items-center">
+          <span id="cd-mins" class="text-2xl sm:text-4xl md:text-5xl font-black tracking-tight leading-none">--</span>
+          <span class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider opacity-65 mt-0.5">Min</span>
+        </div>
+        <span class="text-xl sm:text-3xl md:text-4xl font-black opacity-40 -mt-3">:</span>
+        <div class="flex flex-col items-center">
+          <span id="cd-secs" class="text-2xl sm:text-4xl md:text-5xl font-black tracking-tight leading-none text-rose-500">--</span>
+          <span class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider opacity-65 mt-0.5">Sec</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-4xl mx-auto px-3 sm:px-5 pt-3 pb-24 space-y-3.5">
+
+    <!-- TOP BAR: APP TITLE, THEME SELECTOR & DARK/LIGHT MODE TOGGLE -->
+    <div class="glass-card rounded-2xl p-2.5 sm:px-4 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-xl flex items-center justify-center font-black text-white text-sm shadow-sm" style="background: var(--accent-primary);">
+          CA
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-extrabold leading-tight">CA Final Sprint</h1>
+          <p class="text-[11px] opacity-70 leading-tight">6 Dec 2026 – 14 Feb 2027 (71 Days)</p>
+        </div>
+      </div>
+
+      <!-- Theme & Mode Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2 ml-auto">
+        <select id="themeSelect" aria-label="Select Theme" class="text-xs font-semibold rounded-xl px-2.5 py-2 outline-none cursor-pointer pill-idle">
+          <option value="ios-glass">1. iOS Clean Glass</option>
+          <option value="midnight-slate">2. Midnight Slate</option>
+          <option value="warm-paper">3. Warm Paper / Kindle</option>
+          <option value="nord-frost">4. Nord Frost</option>
+          <option value="sage-botanical">5. Sage Botanical</option>
+          <option value="lavender-mist">6. Lavender Mist</option>
+          <option value="minimal">7. Classic Minimal</option>
+          <option value="solar-amber">8. Solar Amber</option>
+        </select>
+
+        <button id="modeToggleBtn" type="button" class="tap-btn rounded-xl px-3 py-2 text-xs font-bold flex items-center gap-1.5 pill-idle" title="Switch Normal / Dark Mode">
+          <span id="modeIcon">🌙</span>
+          <span id="modeLabel" class="hidden sm:inline">Dark</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- INTERNAL NAVIGATION TABS -->
+    <nav class="glass-card rounded-2xl p-1.5 grid grid-cols-3 gap-1.5" role="tablist">
+      <button type="button" data-tab="daily" class="nav-tab tap-btn rounded-xl py-2.5 px-2 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 transition-all">
+        <span>⚡</span>
+        <span>Daily Log</span>
+      </button>
+      <button type="button" data-tab="history" class="nav-tab tap-btn rounded-xl py-2.5 px-2 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 transition-all">
+        <span>📊</span>
+        <span>All Logs & Stats</span>
+      </button>
+      <button type="button" data-tab="sync" class="nav-tab tap-btn rounded-xl py-2.5 px-2 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 transition-all">
+        <span>📲</span>
+        <span>Sync & Export</span>
+      </button>
+    </nav>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 1: DAILY ONE-TAP LOGGER                              -->
+    <!-- ========================================================= -->
+    <section id="tab-daily" class="space-y-3.5">
+
+      <!-- Date Navigation Card -->
+      <div class="glass-card rounded-2xl p-3 sm:p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <button id="prevDayBtn" type="button" class="tap-btn pill-idle w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center font-black text-lg" aria-label="Previous Day">
+            ‹
+          </button>
+
+          <div class="flex flex-col items-center text-center flex-1 min-w-0">
+            <div class="flex items-center gap-2 flex-wrap justify-center">
+              <span id="selectedDayBadge" class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full" style="background: var(--accent-soft); color: var(--accent-primary);">
+                DAY 1 OF 71
+              </span>
+              <span id="relativeDateTag" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-300">
+                TODAY
+              </span>
+            </div>
+            <label for="datePickerInput" class="mt-1 cursor-pointer inline-flex items-center gap-1.5 group">
+              <span id="formattedDateDisplay" class="text-base sm:text-xl font-black tracking-tight">Monday, 7 Dec 2026</span>
+              <span class="text-xs opacity-60 group-hover:opacity-100">📅</span>
+            </label>
+            <input type="date" id="datePickerInput" min="2026-12-06" max="2027-02-14" class="sr-only" />
+          </div>
+
+          <button id="nextDayBtn" type="button" class="tap-btn pill-idle w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center font-black text-lg" aria-label="Next Day">
+            ›
+          </button>
+        </div>
+
+        <!-- Quick Jump Row -->
+        <div class="flex items-center justify-between gap-2 text-xs">
+          <button id="jumpTodayBtn" type="button" class="tap-btn px-3 py-1.5 rounded-lg font-bold text-white shadow-sm" style="background: var(--accent-primary);">
+            Jump to Today
+          </button>
+          <button id="openCalendarPickerBtn" type="button" class="tap-btn pill-idle px-3 py-1.5 rounded-lg font-semibold">
+            Pick Any Date
+          </button>
+          <div id="dailyCompletionStatus" class="font-extrabold px-2.5 py-1 rounded-lg text-[11px]">
+            0/3 Study • 0/1 Rev
+          </div>
+        </div>
+
+        <!-- Horizontal Scrollable Date Strip -->
+        <div id="dateStrip" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- STUDY 3 SUBJECTS CARD -->
+      <div class="glass-card rounded-2xl p-3.5 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm sm:text-base font-black flex items-center gap-2">
+              <span>📚 Studied Today</span>
+              <span class="text-[11px] font-bold opacity-65">(Tap +1 each session)</span>
+            </h2>
+            <p class="text-xs opacity-70">Tap same subject 2×, 3× or more • Cool spectrum colors</p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button id="undoLastStudyBtn" type="button" class="tap-btn pill-idle px-2.5 py-1 rounded-full text-[11px] font-extrabold hidden" title="Undo last study tap">
+              ↩ Undo
+            </button>
+            <span id="studyCounterBadge" class="text-xs sm:text-sm font-black px-3 py-1 rounded-full">
+              0 / 3 Target
+            </span>
+          </div>
+        </div>
+
+        <div id="studyButtonsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+          <!-- 6 Distinct Cool-Spectrum Study Subject Buttons injected here -->
+        </div>
+
+        <!-- Logged Study Sequence Strip (Shows exact order & allows 1-tap removal of individual entries) -->
+        <div id="studySequenceWrapper" class="pt-2 border-t border-slate-400/15 hidden">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider opacity-65">Today's Study Sequence (Tap × to remove 1):</span>
+            <button id="clearStudyBtn" type="button" class="text-[11px] font-bold text-rose-500 hover:underline">Clear Study</button>
+          </div>
+          <div id="studySequenceList" class="flex flex-wrap gap-1.5">
+            <!-- Sequence pills injected here -->
+          </div>
+        </div>
+      </div>
+
+      <!-- REVISE 1 SUBJECT CARD -->
+      <div class="glass-card rounded-2xl p-3.5 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm sm:text-base font-black flex items-center gap-2">
+              <span>🔁 Revised Today</span>
+              <span class="text-[11px] font-bold opacity-65">(Tap +1 each revision)</span>
+            </h2>
+            <p class="text-xs opacity-70">Warm spectrum colors • Distinct from Study colors</p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button id="undoLastReviseBtn" type="button" class="tap-btn pill-idle px-2.5 py-1 rounded-full text-[11px] font-extrabold hidden" title="Undo last revision tap">
+              ↩ Undo
+            </button>
+            <span id="reviseCounterBadge" class="text-xs sm:text-sm font-black px-3 py-1 rounded-full">
+              0 / 1 Target
+            </span>
+          </div>
+        </div>
+
+        <div id="reviseButtonsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+          <!-- 6 Distinct Warm-Spectrum Revision Subject Buttons injected here -->
+        </div>
+
+        <!-- Logged Revision Sequence Strip -->
+        <div id="reviseSequenceWrapper" class="pt-2 border-t border-slate-400/15 hidden">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider opacity-65">Today's Revision Log (Tap × to remove 1):</span>
+            <button id="clearReviseBtn" type="button" class="text-[11px] font-bold text-rose-500 hover:underline">Clear Rev</button>
+          </div>
+          <div id="reviseSequenceList" class="flex flex-wrap gap-1.5">
+            <!-- Revision pills injected here -->
+          </div>
+        </div>
+      </div>
+
+      <!-- REMARKS & DELETE ENTRY CARD -->
+      <div class="glass-card rounded-2xl p-3.5 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <label for="remarksInput" class="text-sm sm:text-base font-black flex items-center gap-1.5">
+            <span>📝 Daily Remarks</span>
+            <span class="text-[11px] font-normal opacity-65">(Auto-saves)</span>
+          </label>
+          <span id="remarksSavedHint" class="text-[11px] font-semibold opacity-60">Saved locally</span>
+        </div>
+
+        <textarea
+          id="remarksInput"
+          rows="2"
+          placeholder="Add chapter names, mock score, pending topics, or quick notes..."
+          class="w-full rounded-xl p-3 text-sm font-medium outline-none resize-y pill-idle focus:ring-2"
+          style="--tw-ring-color: var(--accent-primary);"
+        ></textarea>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <span class="text-[11px] opacity-70">
+            Tip: Every tap saves instantly. No submit button needed.
+          </span>
+          <button
+            id="deleteDayEntryBtn"
+            type="button"
+            class="tap-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/30 hover:bg-rose-500 hover:text-white flex items-center gap-1.5"
+          >
+            <span>🗑️</span>
+            <span>Delete This Day's Entry</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 12-COLOR LEGEND COMPACT CARD -->
+      <div class="glass-card rounded-2xl p-3 sm:p-4">
+        <details class="group">
+          <summary class="cursor-pointer text-xs font-extrabold flex items-center justify-between select-none">
+            <span>🎨 View All 12 Distinct Study & Revision Subject Colors</span>
+            <span class="opacity-60 group-open:rotate-180 transition-transform">▼</span>
+          </summary>
+          <div id="colorLegendGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2 mt-3 pt-3 border-t border-slate-400/20">
+            <!-- Populated dynamically -->
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 2: ALL LOGS & SUBJECT ANALYTICS                      -->
+    <!-- ========================================================= -->
+    <section id="tab-history" class="hidden space-y-3.5">
+
+      <!-- Summary KPI Cards -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <div class="glass-card rounded-2xl p-3 text-center">
+          <div id="statDaysLogged" class="text-2xl font-black">0</div>
+          <div class="text-[11px] font-bold opacity-70">Days Logged</div>
+        </div>
+        <div class="glass-card rounded-2xl p-3 text-center">
+          <div id="statPerfectDays" class="text-2xl font-black text-emerald-500">0</div>
+          <div class="text-[11px] font-bold opacity-70">3S + 1R Goals Hit</div>
+        </div>
+        <div class="glass-card rounded-2xl p-3 text-center">
+          <div id="statTotalStudies" class="text-2xl font-black text-blue-500">0</div>
+          <div class="text-[11px] font-bold opacity-70">Study Sessions</div>
+        </div>
+        <div class="glass-card rounded-2xl p-3 text-center">
+          <div id="statTotalRevisions" class="text-2xl font-black text-amber-500">0</div>
+          <div class="text-[11px] font-bold opacity-70">Revisions Done</div>
+        </div>
+      </div>
+
+      <!-- Subject-wise Breakdown -->
+      <div class="glass-card rounded-2xl p-3.5 sm:p-5 space-y-3">
+        <h2 class="text-sm sm:text-base font-black">📈 Subject-Wise Study & Revision Balance</h2>
+        <div id="subjectStatsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <!-- Injected dynamically -->
+        </div>
+      </div>
+
+      <!-- Filter & Full Log List -->
+      <div class="glass-card rounded-2xl p-3.5 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm sm:text-base font-black">🗓️ Logged Entries (Dec 6, 2026 – Feb 14, 2027)</h2>
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <select id="logFilterSelect" class="pill-idle rounded-xl px-2.5 py-1.5 text-xs font-bold outline-none">
+              <option value="logged">Only Logged Days</option>
+              <option value="all">All 71 Days</option>
+              <option value="complete">Goal Complete (3S+1R)</option>
+              <option value="incomplete">Incomplete Logged Days</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="historyListContainer" class="space-y-2.5">
+          <!-- Log cards injected here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 3: ONE-TAP LAPTOP <-> IPHONE SYNC & EXPORT           -->
+    <!-- ========================================================= -->
+    <section id="tab-sync" class="hidden space-y-3.5">
+
+      <!-- One-Tap Copy Sync Card -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-3.5">
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 rounded-2xl flex items-center justify-center text-xl shrink-0" style="background: var(--accent-soft);">
+            🔄
+          </div>
+          <div>
+            <h2 class="text-base sm:text-lg font-black">One-Tap Laptop ↔ iPhone Sync</h2>
+            <p class="text-xs opacity-75 mt-0.5">
+              Tap <strong>Copy Sync Code</strong> on your Laptop, send/paste via Apple Universal Clipboard, WhatsApp, or Notes to your iPhone, and tap <strong>Paste & Sync Now</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button id="copySyncCodeBtn" type="button" class="tap-btn py-3.5 px-4 rounded-2xl font-extrabold text-sm text-white shadow-md flex items-center justify-center gap-2" style="background: var(--accent-primary);">
+            <span>📋</span>
+            <span>1-Tap Copy Sync Code</span>
+          </button>
+
+          <button id="pasteAndSyncBtn" type="button" class="tap-btn py-3.5 px-4 rounded-2xl font-extrabold text-sm pill-idle flex items-center justify-center gap-2">
+            <span>⚡</span>
+            <span>Paste from Clipboard & Sync</span>
+          </button>
+        </div>
+
+        <!-- Manual Paste Fallback (Great for iOS Safari clipboard prompt) -->
+        <div class="space-y-2 pt-1">
+          <label for="syncCodeBox" class="text-xs font-bold opacity-75 block">
+            Sync Code Box (Auto-fills on Copy, or paste code here & tap Apply):
+          </label>
+          <textarea
+            id="syncCodeBox"
+            rows="3"
+            placeholder="Paste sync code here if iPhone browser asks for manual paste..."
+            class="w-full rounded-xl p-2.5 text-xs font-mono-timer pill-idle outline-none"
+          ></textarea>
+          <div class="flex flex-wrap gap-2">
+            <button id="applyManualSyncBtn" type="button" class="tap-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 text-white shadow-sm">
+              ✅ Apply Sync Code (Merge)
+            </button>
+            <button id="overwriteSyncBtn" type="button" class="tap-btn px-4 py-2 rounded-xl text-xs font-extrabold pill-idle">
+              ♻️ Replace All With Sync Code
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Export Logs Card -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-3">
+        <div>
+          <h2 class="text-base sm:text-lg font-black">📤 Export Study & Revision Log</h2>
+          <p class="text-xs opacity-75">Download your entire tracker log for Excel, Numbers, or backup.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <button id="exportCsvBtn" type="button" class="tap-btn py-3 px-4 rounded-2xl font-extrabold text-xs sm:text-sm bg-emerald-600 text-white shadow-sm flex items-center justify-center gap-2">
+            <span>📊</span>
+            <span>Export CSV (Excel)</span>
+          </button>
+
+          <button id="exportJsonBtn" type="button" class="tap-btn py-3 px-4 rounded-2xl font-extrabold text-xs sm:text-sm pill-idle flex items-center justify-center gap-2">
+            <span>💾</span>
+            <span>Download JSON Backup</span>
+          </button>
+
+          <button id="copyTextReportBtn" type="button" class="tap-btn py-3 px-4 rounded-2xl font-extrabold text-xs sm:text-sm pill-idle flex items-center justify-center gap-2">
+            <span>📝</span>
+            <span>Copy Summary Text</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Danger Zone: Reset All -->
+      <div class="glass-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2 border-rose-500/30">
+        <div>
+          <h3 class="text-xs font-extrabold text-rose-500">Reset All Data</h3>
+          <p class="text-[11px] opacity-70">Clears all logged dates on this device.</p>
+        </div>
+        <button id="resetAllDataBtn" type="button" class="tap-btn px-3 py-2 rounded-xl text-xs font-bold bg-rose-500/15 text-rose-500 border border-rose-500/30">
+          Clear Everything
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- CUSTOM CONFIRMATION MODAL (No browser alert/confirm used) -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+    <div class="glass-strong rounded-3xl max-w-sm w-full p-5 space-y-4 shadow-2xl">
+      <h3 id="confirmTitle" class="text-base font-black">Confirm Action</h3>
+      <p id="confirmMessage" class="text-xs sm:text-sm opacity-80 leading-relaxed">Are you sure?</p>
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button id="confirmCancelBtn" type="button" class="tap-btn px-4 py-2 rounded-xl text-xs font-bold pill-idle">
+          Cancel
+        </button>
+        <button id="confirmOkBtn" type="button" class="tap-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-rose-600 text-white">
+          Yes, Delete
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING TOAST FEEDBACK -->
+  <div id="toastContainer" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none hidden">
+    <div id="toastBubble" class="toast-enter px-4 py-2.5 rounded-full text-xs sm:text-sm font-extrabold text-white bg-slate-900/90 dark:bg-white/95 dark:text-slate-900 shadow-xl backdrop-blur-md flex items-center gap-2 whitespace-nowrap">
+      <span id="toastIcon">✅</span>
+      <span id="toastText">Saved</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. CONSTANTS & 12 COMPLETELY NON-OVERLAPPING COLORS (6 STUDY + 6 REV)
+      // =========================================================================
+      const START_DATE = '2026-12-06';
+      const END_DATE = '2027-02-14';
+      const EXAM_TARGET_ISO = '2027-04-30T00:00:00'; // Countdown to 30th April 2027
+
+      const STORAGE_KEY = 'ca_final_tracker_logs_v1';
+      const PREFS_KEY = 'ca_final_tracker_prefs_v1';
+
+      // =========================================================================
+      // 12 COMPLETELY NON-OVERLAPPING COLORS:
+      // STUDY = Cool / Jewel Spectrum (Blues, Teals, Indigo, Violet, Jade)
+      // REVISION = Warm / Sunset / Earth Spectrum (Crimson, Orange, Amber, Berry, Coral, Bronze)
+      // =========================================================================
+      const SUBJECTS = [
+        {
+          code: 'FR',
+          name: 'Financial Reporting',
+          study: {
+            bg: '#2563EB', // Cobalt Blue
+            border: '#1D4ED8',
+            text: '#F8FAFC',
+            softBg: 'rgba(37, 99, 235, 0.16)',
+            softText: '#3B82F6',
+            label: 'Cobalt Blue'
+          },
+          revise: {
+            bg: '#E11D48', // Crimson Rose
+            border: '#BE123C',
+            text: '#FFF1F2',
+            softBg: 'rgba(225, 29, 72, 0.16)',
+            softText: '#F43F5E',
+            label: 'Crimson Rose'
+          }
+        },
+        {
+          code: 'AFM',
+          name: 'Adv. Financial Mgmt',
+          study: {
+            bg: '#0D9488', // Emerald Teal
+            border: '#0F766E',
+            text: '#F0FDFA',
+            softBg: 'rgba(13, 148, 136, 0.16)',
+            softText: '#14B8A6',
+            label: 'Emerald Teal'
+          },
+          revise: {
+            bg: '#EA580C', // Burnt Orange
+            border: '#C2410C',
+            text: '#FFF7ED',
+            softBg: 'rgba(234, 88, 12, 0.16)',
+            softText: '#F97316',
+            label: 'Burnt Orange'
+          }
+        },
+        {
+          code: 'AUDIT',
+          name: 'Adv. Auditing',
+          study: {
+            bg: '#4F46E5', // Royal Indigo
+            border: '#4338CA',
+            text: '#EEF2FF',
+            softBg: 'rgba(79, 70, 229, 0.16)',
+            softText: '#6366F1',
+            label: 'Royal Indigo'
+          },
+          revise: {
+            bg: '#D97706', // Warm Amber Gold
+            border: '#B45309',
+            text: '#FFFBEB',
+            softBg: 'rgba(217, 119, 6, 0.16)',
+            softText: '#F59E0B',
+            label: 'Warm Amber Gold'
+          }
+        },
+        {
+          code: 'DT',
+          name: 'Direct Tax Laws',
+          study: {
+            bg: '#0284C7', // Sky Cyan
+            border: '#0369A1',
+            text: '#F0F9FF',
+            softBg: 'rgba(2, 132, 199, 0.16)',
+            softText: '#0EA5E9',
+            label: 'Sky Cyan'
+          },
+          revise: {
+            bg: '#C026D3', // Magenta Berry
+            border: '#A21CAF',
+            text: '#FDF4FF',
+            softBg: 'rgba(192, 38, 211, 0.16)',
+            softText: '#D946EF',
+            label: 'Magenta Berry'
+          }
+        },
+        {
+          code: 'IDT',
+          name: 'Indirect Tax Laws',
+          study: {
+            bg: '#7C3AED', // Deep Violet
+            border: '#6D28D9',
+            text: '#F5F3FF',
+            softBg: 'rgba(124, 58, 237, 0.16)',
+            softText: '#8B5CF6',
+            label: 'Deep Violet'
+          },
+          revise: {
+            bg: '#DC2626', // Terracotta Coral
+            border: '#B91C1C',
+            text: '#FEF2F2',
+            softBg: 'rgba(220, 38, 38, 0.16)',
+            softText: '#EF4444',
+            label: 'Terracotta Coral'
+          }
+        },
+        {
+          code: 'IBS',
+          name: 'Integrated Business',
+          study: {
+            bg: '#16A34A', // Forest Jade
+            border: '#15803D',
+            text: '#F0FDF4',
+            softBg: 'rgba(22, 163, 74, 0.16)',
+            softText: '#22C55E',
+            label: 'Forest Jade'
+          },
+          revise: {
+            bg: '#B45309', // Copper Bronze
+            border: '#92400E',
+            text: '#FFFBEB',
+            softBg: 'rgba(180, 83, 9, 0.18)',
+            softText: '#D97706',
+            label: 'Copper Bronze'
+          }
+        }
+      ];
+
+      // =========================================================================
+      // 2. DATE UTILITIES (STRICTLY 6 DEC 2026 TO 14 FEB 2027)
+      // =========================================================================
+      function parseYMD(ymd) {
+        const [y, m, d] = ymd.split('-').map(Number);
+        return new Date(y, m - 1, d);
+      }
+
+      function formatYMD(dateObj) {
+        const y = dateObj.getFullYear();
+        const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+        const d = String(dateObj.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function generateAllDates() {
+        const list = [];
+        let curr = parseYMD(START_DATE);
+        const end = parseYMD(END_DATE);
+        while (curr <= end) {
+          list.push(formatYMD(curr));
+          curr.setDate(curr.getDate() + 1);
+        }
+        return list;
+      }
+
+      const ALL_DATES = generateAllDates(); // 71 dates
+
+      function getTodayYMD() {
+        return formatYMD(new Date());
+      }
+
+      function getInitialSelectedDate() {
+        const today = getTodayYMD();
+        if (today >= START_DATE && today <= END_DATE) return today;
+        if (today < START_DATE) return START_DATE;
+        return END_DATE;
+      }
+
+      function clampDate(ymd) {
+        if (!ymd || ymd < START_DATE) return START_DATE;
+        if (ymd > END_DATE) return END_DATE;
+        return ymd;
+      }
+
+      function formatDisplayDate(ymd) {
+        const d = parseYMD(ymd);
+        return d.toLocaleDateString('en-IN', {
+          weekday: 'long',
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric'
+        });
+      }
+
+      function formatShortDate(ymd) {
+        const d = parseYMD(ymd);
+        return d.toLocaleDateString('en-IN', {
+          day: 'numeric',
+          month: 'short'
+        });
+      }
+
+      // =========================================================================
+      // 3. APPLICATION STATE & PERSISTENCE
+      // =========================================================================
+      let logs = loadLogs();
+      let prefs = loadPrefs();
+      let selectedDate = getInitialSelectedDate();
+      let activeTab = 'daily';
+      let confirmCallback = null;
+
+      function loadLogs() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveLogs() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(logs));
+        } catch (e) {
+          showToast('Storage full! Export backup.', '⚠️');
+        }
+      }
+
+      function loadPrefs() {
+        try {
+          const raw = localStorage.getItem(PREFS_KEY);
+          return raw ? JSON.parse(raw) : { theme: 'ios-glass', mode: 'light' };
+        } catch (e) {
+          return { theme: 'ios-glass', mode: 'light' };
+        }
+      }
+
+      function savePrefs() {
+        try {
+          localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
+        } catch (e) {}
+      }
+
+      function getEntry(ymd) {
+        const item = logs[ymd];
+        if (!item) return { study: [], revise: [], remarks: '' };
+        // Backward compatible: migrate string revise to array
+        let reviseArr = [];
+        if (Array.isArray(item.revise)) {
+          reviseArr = item.revise;
+        } else if (typeof item.revise === 'string' && item.revise) {
+          reviseArr = [item.revise];
+        }
+        return {
+          study: Array.isArray(item.study) ? item.study : [],
+          revise: reviseArr,
+          remarks: typeof item.remarks === 'string' ? item.remarks : ''
+        };
+      }
+
+      function isEntryEmpty(entry) {
+        return entry.study.length === 0 && entry.revise.length === 0 && (!entry.remarks || entry.remarks.trim() === '');
+      }
+
+      function setEntry(ymd, entry) {
+        if (isEntryEmpty(entry)) {
+          delete logs[ymd];
+        } else {
+          logs[ymd] = {
+            study: entry.study,
+            revise: entry.revise,
+            remarks: entry.remarks,
+            updatedAt: Date.now()
+          };
+        }
+        saveLogs();
+      }
+
+      // Helper to format subject list with multiplier badges e.g. ["FR", "FR", "AFM"] -> [{code:"FR", count:2}, {code:"AFM", count:1}]
+      function summarizeCounts(arr) {
+        const map = new Map();
+        arr.forEach((code) => {
+          map.set(code, (map.get(code) || 0) + 1);
+        });
+        return Array.from(map.entries()).map(([code, count]) => ({ code, count }));
+      }
+
+      function formatCompactList(arr) {
+        if (!arr || arr.length === 0) return 'None';
+        return summarizeCounts(arr)
+          .map((item) => (item.count > 1 ? `${item.code} (×${item.count})` : item.code))
+          .join(', ');
+      }
+
+      // =========================================================================
+      // 4. LIVE COUNTDOWN TIMER TO 30TH APRIL 2027
+      // =========================================================================
+      const targetTimestamp = new Date(EXAM_TARGET_ISO).getTime();
+
+      function updateCountdown() {
+        const now = Date.now();
+        let diff = Math.max(0, targetTimestamp - now);
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        diff %= (1000 * 60 * 60 * 24);
+        const hours = Math.floor(diff / (1000 * 60 * 60));
+        diff %= (1000 * 60 * 60);
+        const mins = Math.floor(diff / (1000 * 60));
+        const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+        document.getElementById('cd-days').textContent = String(days).padStart(3, '0');
+        document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+        document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+        document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+      }
+
+      // =========================================================================
+      // 5. THEME & MODE ENGINE
+      // =========================================================================
+      function applyThemeAndMode() {
+        document.body.setAttribute('data-theme', prefs.theme);
+        document.body.setAttribute('data-mode', prefs.mode);
+
+        const themeSelect = document.getElementById('themeSelect');
+        themeSelect.value = prefs.theme;
+
+        const modeIcon = document.getElementById('modeIcon');
+        const modeLabel = document.getElementById('modeLabel');
+        if (prefs.mode === 'dark') {
+          modeIcon.textContent = '☀️';
+          modeLabel.textContent = 'Normal';
+        } else {
+          modeIcon.textContent = '🌙';
+          modeLabel.textContent = 'Dark';
+        }
+      }
+
+      // =========================================================================
+      // 6. TOAST & CONFIRMATION MODAL
+      // =========================================================================
+      let toastTimer = null;
+      function showToast(text, icon = '✅') {
+        const container = document.getElementById('toastContainer');
+        const bubble = document.getElementById('toastBubble');
+        document.getElementById('toastText').textContent = text;
+        document.getElementById('toastIcon').textContent = icon;
+
+        container.classList.remove('hidden');
+        bubble.classList.remove('toast-enter');
+        void bubble.offsetWidth;
+        bubble.classList.add('toast-enter');
+
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          container.classList.add('hidden');
+        }, 2100);
+      }
+
+      function openConfirm(title, message, onConfirm) {
+        document.getElementById('confirmTitle').textContent = title;
+        document.getElementById('confirmMessage').textContent = message;
+        confirmCallback = onConfirm;
+        const modal = document.getElementById('confirmModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeConfirm() {
+        const modal = document.getElementById('confirmModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        confirmCallback = null;
+      }
+
+      // =========================================================================
+      // 7. RENDER DAILY LOGGER VIEW
+      // =========================================================================
+      function renderDateHeader() {
+        const idx = ALL_DATES.indexOf(selectedDate);
+        document.getElementById('selectedDayBadge').textContent = `DAY ${idx + 1} OF ${ALL_DATES.length}`;
+        document.getElementById('formattedDateDisplay').textContent = formatDisplayDate(selectedDate);
+        document.getElementById('datePickerInput').value = selectedDate;
+
+        const today = getTodayYMD();
+        const relTag = document.getElementById('relativeDateTag');
+        if (selectedDate === today) {
+          relTag.textContent = 'TODAY';
+          relTag.className = 'text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-600 dark:text-emerald-300';
+        } else if (selectedDate < today) {
+          relTag.textContent = 'PAST DATE';
+          relTag.className = 'text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-600 dark:text-amber-300';
+        } else {
+          relTag.textContent = 'FUTURE DATE';
+          relTag.className = 'text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-600 dark:text-sky-300';
+        }
+
+        document.getElementById('prevDayBtn').disabled = idx <= 0;
+        document.getElementById('prevDayBtn').style.opacity = idx <= 0 ? '0.35' : '1';
+        document.getElementById('nextDayBtn').disabled = idx >= ALL_DATES.length - 1;
+        document.getElementById('nextDayBtn').style.opacity = idx >= ALL_DATES.length - 1 ? '0.35' : '1';
+      }
+
+      function renderDateStrip() {
+        const strip = document.getElementById('dateStrip');
+        const today = getTodayYMD();
+        strip.innerHTML = '';
+
+        ALL_DATES.forEach((ymd) => {
+          const entry = getEntry(ymd);
+          const isSelected = ymd === selectedDate;
+          const isToday = ymd === today;
+          const d = parseYMD(ymd);
+          const dayNum = d.getDate();
+          const monthShort = d.toLocaleDateString('en-IN', { month: 'short' });
+
+          const sCount = entry.study.length;
+          const rCount = entry.revise.length;
+          const isGoalComplete = sCount >= 3 && rCount >= 1;
+          const hasAny = sCount > 0 || rCount > 0 || entry.remarks.trim().length > 0;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.ymd = ymd;
+          btn.className = `tap-btn shrink-0 w-12 py-1.5 rounded-xl flex flex-col items-center justify-center border text-center transition-all ${
+            isSelected
+              ? 'text-white shadow-md scale-105 font-black'
+              : 'pill-idle opacity-85 hover:opacity-100'
+          }`;
+
+          if (isSelected) {
+            btn.style.background = 'var(--accent-primary)';
+            btn.style.borderColor = 'var(--accent-primary)';
+          } else if (isToday) {
+            btn.style.borderColor = 'var(--accent-primary)';
+          }
+
+          let dotHtml = `<span class="w-1.5 h-1.5 rounded-full mt-1 opacity-20 bg-current"></span>`;
+          if (isGoalComplete) {
+            dotHtml = `<span class="w-2 h-2 rounded-full mt-1 ${isSelected ? 'bg-white' : 'bg-emerald-500'}"></span>`;
+          } else if (hasAny) {
+            dotHtml = `<span class="w-2 h-2 rounded-full mt-1 ${isSelected ? 'bg-amber-200' : 'bg-amber-500'}"></span>`;
+          }
+
+          btn.innerHTML = `
+            <span class="text-[9px] uppercase font-bold opacity-75 leading-none">${monthShort}</span>
+            <span class="text-sm font-extrabold leading-tight mt-0.5">${dayNum}</span>
+            ${dotHtml}
+          `;
+
+          btn.addEventListener('click', () => {
+            selectedDate = ymd;
+            renderDailyView();
+          });
+
+          strip.appendChild(btn);
+        });
+
+        // Auto-scroll active date pill into center
+        requestAnimationFrame(() => {
+          const activeEl = strip.querySelector(`[data-ymd="${selectedDate}"]`);
+          if (activeEl) {
+            activeEl.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+          }
+        });
+      }
+
+      function renderSubjectButtons() {
+        const entry = getEntry(selectedDate);
+        const studyGrid = document.getElementById('studyButtonsGrid');
+        const reviseGrid = document.getElementById('reviseButtonsGrid');
+        studyGrid.innerHTML = '';
+        reviseGrid.innerHTML = '';
+
+        SUBJECTS.forEach((subj) => {
+          // 1. STUDY BUTTON (Unlimited multi-tap: each tap adds +1)
+          const studyCount = entry.study.filter((c) => c === subj.code).length;
+          const isStudied = studyCount > 0;
+          const sBtn = document.createElement('button');
+          sBtn.type = 'button';
+          sBtn.className = `tap-btn rounded-2xl p-3 sm:p-3.5 text-left flex items-center justify-between gap-2 border-2 ${
+            isStudied ? 'shadow-md subject-active-card' : 'pill-idle'
+          }`;
+
+          if (isStudied) {
+            sBtn.style.backgroundColor = subj.study.bg;
+            sBtn.style.borderColor = subj.study.border;
+            sBtn.style.color = subj.study.text;
+          } else {
+            sBtn.style.borderLeftWidth = '6px';
+            sBtn.style.borderLeftColor = subj.study.bg;
+          }
+
+          sBtn.innerHTML = `
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="text-sm sm:text-base font-black tracking-tight leading-none">${subj.code}</span>
+                ${
+                  studyCount > 0
+                    ? `<span class="text-[10px] font-black px-1.5 py-0.5 rounded-md" style="background: rgba(0,0,0,0.22); color: #fff;">×${studyCount}</span>`
+                    : ''
+                }
+              </div>
+              <div class="text-[10px] font-semibold opacity-85 truncate mt-1">${subj.name}</div>
+            </div>
+            <div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-black shrink-0"
+                 style="background: ${isStudied ? 'rgba(255,255,255,0.24)' : subj.study.softBg}; color: ${isStudied ? '#fff' : subj.study.softText};">
+              +1
+            </div>
+          `;
+
+          sBtn.addEventListener('click', () => {
+            addStudySubject(subj.code);
+          });
+          studyGrid.appendChild(sBtn);
+
+          // 2. REVISION BUTTON (Unlimited multi-tap: each tap adds +1, warm color palette)
+          const revCount = entry.revise.filter((c) => c === subj.code).length;
+          const isRevised = revCount > 0;
+          const rBtn = document.createElement('button');
+          rBtn.type = 'button';
+          rBtn.className = `tap-btn rounded-2xl p-3 sm:p-3.5 text-left flex items-center justify-between gap-2 border-2 border-dashed ${
+            isRevised ? 'shadow-md subject-active-card !border-solid' : 'pill-idle'
+          }`;
+
+          if (isRevised) {
+            rBtn.style.backgroundColor = subj.revise.bg;
+            rBtn.style.borderColor = subj.revise.border;
+            rBtn.style.color = subj.revise.text;
+          } else {
+            rBtn.style.borderLeftStyle = 'solid';
+            rBtn.style.borderLeftWidth = '6px';
+            rBtn.style.borderLeftColor = subj.revise.bg;
+          }
+
+          rBtn.innerHTML = `
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="text-sm sm:text-base font-black tracking-tight leading-none">${subj.code}</span>
+                <span class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded"
+                      style="background: ${isRevised ? 'rgba(0,0,0,0.22)' : subj.revise.softBg}; color: ${isRevised ? '#fff' : subj.revise.softText};">
+                  ${revCount > 0 ? `REV ×${revCount}` : 'REV'}
+                </span>
+              </div>
+              <div class="text-[10px] font-semibold opacity-85 truncate mt-1">${subj.name}</div>
+            </div>
+            <div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-black shrink-0"
+                 style="background: ${isRevised ? 'rgba(255,255,255,0.24)' : subj.revise.softBg}; color: ${isRevised ? '#fff' : subj.revise.softText};">
+              ↻
+            </div>
+          `;
+
+          rBtn.addEventListener('click', () => {
+            addReviseSubject(subj.code);
+          });
+          reviseGrid.appendChild(rBtn);
+        });
+
+        // Render Today's Study Sequence Chips (with individual × removal)
+        const studySeqWrap = document.getElementById('studySequenceWrapper');
+        const studySeqList = document.getElementById('studySequenceList');
+        const undoStudyBtn = document.getElementById('undoLastStudyBtn');
+        studySeqList.innerHTML = '';
+
+        if (entry.study.length > 0) {
+          studySeqWrap.classList.remove('hidden');
+          undoStudyBtn.classList.remove('hidden');
+          entry.study.forEach((code, idx) => {
+            const s = getSubjectObj(code);
+            const bg = s ? s.study.bg : '#2563EB';
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = 'tap-btn subject-active-card inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-extrabold text-white shadow-sm';
+            chip.style.backgroundColor = bg;
+            chip.title = `Tap to remove #${idx + 1} (${code})`;
+            chip.innerHTML = `
+              <span class="opacity-75 text-[10px]">#${idx + 1}</span>
+              <span>${code}</span>
+              <span class="ml-0.5 w-4 h-4 rounded-full bg-black/25 flex items-center justify-center text-[10px] leading-none">×</span>
+            `;
+            chip.addEventListener('click', () => removeStudyAtIndex(idx));
+            studySeqList.appendChild(chip);
+          });
+        } else {
+          studySeqWrap.classList.add('hidden');
+          undoStudyBtn.classList.add('hidden');
+        }
+
+        // Render Today's Revision Sequence Chips
+        const revSeqWrap = document.getElementById('reviseSequenceWrapper');
+        const revSeqList = document.getElementById('reviseSequenceList');
+        const undoRevBtn = document.getElementById('undoLastReviseBtn');
+        revSeqList.innerHTML = '';
+
+        if (entry.revise.length > 0) {
+          revSeqWrap.classList.remove('hidden');
+          undoRevBtn.classList.remove('hidden');
+          entry.revise.forEach((code, idx) => {
+            const s = getSubjectObj(code);
+            const bg = s ? s.revise.bg : '#E11D48';
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = 'tap-btn subject-active-card inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-extrabold text-white shadow-sm';
+            chip.style.backgroundColor = bg;
+            chip.title = `Tap to remove revision #${idx + 1} (${code})`;
+            chip.innerHTML = `
+              <span>↻ ${code}</span>
+              <span class="ml-0.5 w-4 h-4 rounded-full bg-black/25 flex items-center justify-center text-[10px] leading-none">×</span>
+            `;
+            chip.addEventListener('click', () => removeReviseAtIndex(idx));
+            revSeqList.appendChild(chip);
+          });
+        } else {
+          revSeqWrap.classList.add('hidden');
+          undoRevBtn.classList.add('hidden');
+        }
+
+        // Update Counters & Status Pill
+        const sLen = entry.study.length;
+        const rLen = entry.revise.length;
+
+        const studyBadge = document.getElementById('studyCounterBadge');
+        studyBadge.textContent = sLen > 3 ? `${sLen} / 3 (+${sLen - 3})` : `${sLen} / 3 Target`;
+        studyBadge.className = `text-xs sm:text-sm font-black px-3 py-1 rounded-full ${
+          sLen >= 3
+            ? 'bg-emerald-500/20 text-emerald-600 dark:text-emerald-300'
+            : 'bg-slate-500/15'
+        }`;
+
+        const reviseBadge = document.getElementById('reviseCounterBadge');
+        reviseBadge.textContent = rLen > 1 ? `${rLen} / 1 (+${rLen - 1})` : `${rLen} / 1 Target`;
+        reviseBadge.className = `text-xs sm:text-sm font-black px-3 py-1 rounded-full ${
+          rLen >= 1
+            ? 'bg-emerald-500/20 text-emerald-600 dark:text-emerald-300'
+            : 'bg-slate-500/15'
+        }`;
+
+        const statusBadge = document.getElementById('dailyCompletionStatus');
+        if (sLen >= 3 && rLen >= 1) {
+          statusBadge.textContent = `🎉 Goal Hit (${sLen}S + ${rLen}R)`;
+          statusBadge.className = 'font-extrabold px-2.5 py-1 rounded-lg text-[11px] bg-emerald-500/20 text-emerald-600 dark:text-emerald-300';
+        } else {
+          statusBadge.textContent = `${sLen}/3 Study • ${rLen}/1 Rev`;
+          statusBadge.className = 'font-extrabold px-2.5 py-1 rounded-lg text-[11px] bg-slate-500/15';
+        }
+      }
+
+      function addStudySubject(code) {
+        const entry = getEntry(selectedDate);
+        entry.study.push(code);
+        const sameCount = entry.study.filter((c) => c === code).length;
+        setEntry(selectedDate, entry);
+        renderDailyView();
+        showToast(`+${code} Study (${sameCount}× today • Total ${entry.study.length})`, '📚');
+      }
+
+      function removeStudyAtIndex(index) {
+        const entry = getEntry(selectedDate);
+        const removed = entry.study[index];
+        entry.study.splice(index, 1);
+        setEntry(selectedDate, entry);
+        renderDailyView();
+        showToast(`Removed 1× ${removed} from Study`, '↩️');
+      }
+
+      function addReviseSubject(code) {
+        const entry = getEntry(selectedDate);
+        entry.revise.push(code);
+        const sameCount = entry.revise.filter((c) => c === code).length;
+        setEntry(selectedDate, entry);
+        renderDailyView();
+        showToast(`+${code} Revision (${sameCount}× today)`, '🔁');
+      }
+
+      function removeReviseAtIndex(index) {
+        const entry = getEntry(selectedDate);
+        const removed = entry.revise[index];
+        entry.revise.splice(index, 1);
+        setEntry(selectedDate, entry);
+        renderDailyView();
+        showToast(`Removed 1× ${removed} Revision`, '↩️');
+      }
+
+      function getSubjectObj(code) {
+        return SUBJECTS.find((s) => s.code === code) || null;
+      }
+
+      function renderRemarksAndDelete() {
+        const entry = getEntry(selectedDate);
+        const remarksInput = document.getElementById('remarksInput');
+        if (document.activeElement !== remarksInput) {
+          remarksInput.value = entry.remarks || '';
+        }
+
+        const deleteBtn = document.getElementById('deleteDayEntryBtn');
+        const isEmpty = isEntryEmpty(entry);
+        deleteBtn.disabled = isEmpty;
+        deleteBtn.style.opacity = isEmpty ? '0.45' : '1';
+      }
+
+      function renderColorLegend() {
+        const grid = document.getElementById('colorLegendGrid');
+        if (!grid) return;
+        grid.innerHTML = '';
+
+        SUBJECTS.forEach((subj) => {
+          const card = document.createElement('div');
+          card.className = 'pill-idle rounded-xl p-2 text-xs space-y-1.5';
+          card.innerHTML = `
+            <div class="font-black">${subj.code} <span class="font-normal opacity-70 text-[10px]">${subj.name}</span></div>
+            <div class="flex items-center gap-1.5 text-[10px] font-bold">
+              <span class="px-2 py-0.5 rounded-md text-white subject-active-card" style="background:${subj.study.bg};">Study: ${subj.study.label}</span>
+            </div>
+            <div class="flex items-center gap-1.5 text-[10px] font-bold">
+              <span class="px-2 py-0.5 rounded-md text-white subject-active-card" style="background:${subj.revise.bg};">Rev: ${subj.revise.label}</span>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+      }
+
+      function renderDailyView() {
+        renderDateHeader();
+        renderDateStrip();
+        renderSubjectButtons();
+        renderRemarksAndDelete();
+      }
+
+      // =========================================================================
+      // 8. RENDER HISTORY & ANALYTICS VIEW
+      // =========================================================================
+      function renderHistoryView() {
+        let daysLogged = 0;
+        let perfectDays = 0;
+        let totalStudies = 0;
+        let totalRevisions = 0;
+
+        const subjCounts = {};
+        SUBJECTS.forEach((s) => {
+          subjCounts[s.code] = { study: 0, revise: 0 };
+        });
+
+        ALL_DATES.forEach((ymd) => {
+          const entry = getEntry(ymd);
+          if (!isEntryEmpty(entry)) {
+            daysLogged++;
+          }
+          if (entry.study.length >= 3 && entry.revise.length >= 1) {
+            perfectDays++;
+          }
+          totalStudies += entry.study.length;
+          totalRevisions += entry.revise.length;
+
+          entry.study.forEach((c) => {
+            if (subjCounts[c]) subjCounts[c].study++;
+          });
+          entry.revise.forEach((c) => {
+            if (subjCounts[c]) subjCounts[c].revise++;
+          });
+        });
+
+        document.getElementById('statDaysLogged').textContent = daysLogged;
+        document.getElementById('statPerfectDays').textContent = perfectDays;
+        document.getElementById('statTotalStudies').textContent = totalStudies;
+        document.getElementById('statTotalRevisions').textContent = totalRevisions;
+
+        // Subject-Wise Breakdown Cards
+        const statsContainer = document.getElementById('subjectStatsContainer');
+        statsContainer.innerHTML = '';
+        const maxCount = Math.max(
+          1,
+          ...SUBJECTS.map((s) => Math.max(subjCounts[s.code].study, subjCounts[s.code].revise))
+        );
+
+        SUBJECTS.forEach((subj) => {
+          const sCount = subjCounts[subj.code].study;
+          const rCount = subjCounts[subj.code].revise;
+          const sPct = Math.round((sCount / maxCount) * 100);
+          const rPct = Math.round((rCount / maxCount) * 100);
+
+          const card = document.createElement('div');
+          card.className = 'pill-idle rounded-2xl p-3 space-y-2';
+          card.innerHTML = `
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="font-black text-sm">${subj.code}</span>
+                <span class="text-[11px] opacity-70 ml-1">${subj.name}</span>
+              </div>
+              <div class="text-xs font-extrabold">
+                <span style="color:${subj.study.softText};">${sCount}S</span>
+                <span class="opacity-40 mx-1">•</span>
+                <span style="color:${subj.revise.softText};">${rCount}R</span>
+              </div>
+            </div>
+            <div class="space-y-1.5">
+              <div class="w-full h-2 rounded-full bg-slate-500/15 overflow-hidden">
+                <div class="h-full rounded-full transition-all" style="width:${sPct}%; background:${subj.study.bg};"></div>
+              </div>
+              <div class="w-full h-2 rounded-full bg-slate-500/15 overflow-hidden">
+                <div class="h-full rounded-full transition-all" style="width:${rPct}%; background:${subj.revise.bg};"></div>
+              </div>
+            </div>
+          `;
+          statsContainer.appendChild(card);
+        });
+
+        // Filtered Daily Logs List
+        const filterVal = document.getElementById('logFilterSelect').value;
+        const listContainer = document.getElementById('historyListContainer');
+        listContainer.innerHTML = '';
+
+        const filteredDates = ALL_DATES.filter((ymd) => {
+          const entry = getEntry(ymd);
+          const empty = isEntryEmpty(entry);
+          const complete = entry.study.length >= 3 && entry.revise.length >= 1;
+          if (filterVal === 'logged') return !empty;
+          if (filterVal === 'complete') return complete;
+          if (filterVal === 'incomplete') return !empty && !complete;
+          return true;
+        });
+
+        if (filteredDates.length === 0) {
+          listContainer.innerHTML = `
+            <div class="text-center py-8 opacity-65 text-xs sm:text-sm font-semibold">
+              No entries match this filter yet. Start tapping subjects in Daily Log!
+            </div>
+          `;
+          return;
+        }
+
+        filteredDates.forEach((ymd) => {
+          const entry = getEntry(ymd);
+          const empty = isEntryEmpty(entry);
+          const complete = entry.study.length >= 3 && entry.revise.length >= 1;
+
+          const studyBadges = summarizeCounts(entry.study)
+            .map(({ code, count }) => {
+              const subj = getSubjectObj(code);
+              const bg = subj ? subj.study.bg : '#2563EB';
+              return `<span class="subject-active-card px-2 py-0.5 rounded-lg text-[11px] font-extrabold text-white" style="background:${bg};">${code}${count > 1 ? ` ×${count}` : ''}</span>`;
+            })
+            .join('');
+
+          const revBadges = summarizeCounts(entry.revise)
+            .map(({ code, count }) => {
+              const subj = getSubjectObj(code);
+              const bg = subj ? subj.revise.bg : '#E11D48';
+              return `<span class="subject-active-card px-2 py-0.5 rounded-lg text-[11px] font-extrabold text-white" style="background:${bg};">↻ ${code}${count > 1 ? ` ×${count}` : ''}</span>`;
+            })
+            .join('');
+
+          const row = document.createElement('div');
+          row.className = 'pill-idle rounded-2xl p-3 sm:p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5';
+          row.innerHTML = `
+            <div class="space-y-1.5 min-w-0 flex-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-xs sm:text-sm font-black">${formatDisplayDate(ymd)}</span>
+                ${
+                  complete
+                    ? '<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-600 dark:text-emerald-300">Goal Hit</span>'
+                    : empty
+                    ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-500/15 opacity-70">No Entry</span>'
+                    : `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-600 dark:text-amber-300">${entry.study.length}S • ${entry.revise.length}R</span>`
+                }
+              </div>
+              <div class="flex flex-wrap gap-1.5 items-center">
+                ${studyBadges || '<span class="text-[11px] opacity-55">No study logged</span>'}
+                ${revBadges ? `<span class="opacity-30">|</span>${revBadges}` : ''}
+              </div>
+              ${
+                entry.remarks
+                  ? `<p class="text-xs opacity-80 italic bg-slate-500/10 rounded-lg px-2.5 py-1">"${escapeHtml(entry.remarks)}"</p>`
+                  : ''
+              }
+            </div>
+
+            <div class="flex items-center gap-1.5 shrink-0 self-end sm:self-center">
+              <button type="button" data-edit-ymd="${ymd}" class="tap-btn px-3 py-1.5 rounded-xl text-xs font-extrabold text-white" style="background:var(--accent-primary);">
+                Edit
+              </button>
+              ${
+                !empty
+                  ? `<button type="button" data-del-ymd="${ymd}" class="tap-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-rose-500/15 text-rose-500 border border-rose-500/30" title="Delete entry">🗑️</button>`
+                  : ''
+              }
+            </div>
+          `;
+
+          row.querySelector('[data-edit-ymd]').addEventListener('click', () => {
+            selectedDate = ymd;
+            switchTab('daily');
+          });
+
+          const delBtn = row.querySelector('[data-del-ymd]');
+          if (delBtn) {
+            delBtn.addEventListener('click', () => {
+              openConfirm(
+                'Delete Logged Entry?',
+                `Delete all study, revision, and remarks logged for ${formatDisplayDate(ymd)}?`,
+                () => {
+                  delete logs[ymd];
+                  saveLogs();
+                  renderHistoryView();
+                  showToast(`Deleted ${formatShortDate(ymd)}`, '🗑️');
+                }
+              );
+            });
+          }
+
+          listContainer.appendChild(row);
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // =========================================================================
+      // 9. SYNC & EXPORT ENGINE (LAPTOP <-> IPHONE)
+      // =========================================================================
+      function encodeSyncPayload() {
+        const payload = {
+          v: 2,
+          exportedAt: new Date().toISOString(),
+          logs
+        };
+        const jsonStr = JSON.stringify(payload);
+        // Unicode-safe Base64 encoding
+        const b64 = btoa(unescape(encodeURIComponent(jsonStr)));
+        return `CAFINAL_SYNC::${b64}`;
+      }
+
+      function decodeSyncPayload(rawCode) {
+        const trimmed = (rawCode || '').trim();
+        if (!trimmed) throw new Error('Sync code box is empty.');
+        const b64 = trimmed.startsWith('CAFINAL_SYNC::')
+          ? trimmed.slice('CAFINAL_SYNC::'.length).trim()
+          : trimmed;
+        const jsonStr = decodeURIComponent(escape(atob(b64)));
+        const parsed = JSON.parse(jsonStr);
+        if (!parsed || typeof parsed.logs !== 'object') {
+          throw new Error('Invalid sync format.');
+        }
+        return parsed.logs;
+      }
+
+      function applySyncLogs(incomingLogs, mode = 'merge') {
+        if (mode === 'replace') {
+          logs = {};
+        }
+        let importedCount = 0;
+        Object.keys(incomingLogs).forEach((ymd) => {
+          if (ymd >= START_DATE && ymd <= END_DATE) {
+            const rawItem = incomingLogs[ymd];
+            const study = Array.isArray(rawItem.study) ? rawItem.study : [];
+            const revise = Array.isArray(rawItem.revise)
+              ? rawItem.revise
+              : typeof rawItem.revise === 'string' && rawItem.revise
+              ? [rawItem.revise]
+              : [];
+            const remarks = typeof rawItem.remarks === 'string' ? rawItem.remarks : '';
+
+            if (mode === 'replace') {
+              setEntry(ymd, { study, revise, remarks });
+              importedCount++;
+            } else {
+              // Merge: keep whichever entry was updated more recently
+              const existing = logs[ymd];
+              const incomingTs = rawItem.updatedAt || 1;
+              const existingTs = (existing && existing.updatedAt) || 0;
+              if (!existing || incomingTs >= existingTs) {
+                setEntry(ymd, { study, revise, remarks });
+                importedCount++;
+              }
+            }
+          }
+        });
+        renderDailyView();
+        if (activeTab === 'history') renderHistoryView();
+        showToast(`Synced ${importedCount} day(s) successfully!`, '📲');
+      }
+
+      function copyToClipboardReliable(text) {
+        const box = document.getElementById('syncCodeBox');
+        if (box) box.value = text;
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(() => fallbackExecCopy(text));
+        } else {
+          fallbackExecCopy(text);
+        }
+      }
+
+      function fallbackExecCopy(text) {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.focus();
+        temp.select();
+        try {
+          document.execCommand('copy');
+        } catch (e) {}
+        document.body.removeChild(temp);
+      }
+
+      function triggerDownload(filename, content, mimeType) {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function exportCSV() {
+        const headers = ['Date', 'Day_Number', 'Studied_Sequence', 'Study_Summary', 'Study_Count', 'Revised_Sequence', 'Revision_Count', 'Goal_3S_1R', 'Remarks'];
+        const rows = [headers.join(',')];
+
+        ALL_DATES.forEach((ymd, idx) => {
+          const entry = getEntry(ymd);
+          const sSeq = entry.study.join(' -> ');
+          const sSum = formatCompactList(entry.study);
+          const rSeq = entry.revise.join(' -> ');
+          const goal = entry.study.length >= 3 && entry.revise.length >= 1 ? 'YES' : 'NO';
+          const remarksSafe = `"${(entry.remarks || '').replace(/"/g, '""')}"`;
+
+          rows.push([
+            ymd,
+            idx + 1,
+            `"${sSeq}"`,
+            `"${sSum}"`,
+            entry.study.length,
+            `"${rSeq}"`,
+            entry.revise.length,
+            goal,
+            remarksSafe
+          ].join(','));
+        });
+
+        triggerDownload(`CA_Final_Study_Log_${getTodayYMD()}.csv`, rows.join('\n'), 'text/csv;charset=utf-8;');
+        showToast('CSV exported for Excel!', '📊');
+      }
+
+      function exportJSON() {
+        const data = {
+          app: 'CA Final Study & Revision Tracker',
+          range: `${START_DATE} to ${END_DATE}`,
+          exportedAt: new Date().toISOString(),
+          logs
+        };
+        triggerDownload(`CA_Final_Backup_${getTodayYMD()}.json`, JSON.stringify(data, null, 2), 'application/json');
+        showToast('JSON backup downloaded!', '💾');
+      }
+
+      function copyTextSummary() {
+        const lines = ['📚 CA FINAL STUDY & REVISION LOG (Dec 2026 – Feb 2027)', '----------------------------------------'];
+        let count = 0;
+        ALL_DATES.forEach((ymd) => {
+          const entry = getEntry(ymd);
+          if (!isEntryEmpty(entry)) {
+            count++;
+            lines.push(
+              `${formatShortDate(ymd)}: Study [${formatCompactList(entry.study)}] | Rev [${formatCompactList(entry.revise)}]${
+                entry.remarks ? ` — Note: ${entry.remarks}` : ''
+              }`
+            );
+          }
+        });
+        if (count === 0) lines.push('No entries logged yet.');
+        copyToClipboardReliable(lines.join('\n'));
+        showToast('Formatted log copied to clipboard!', '📝');
+      }
+
+      // =========================================================================
+      // 10. TAB NAVIGATION & EVENT LISTENERS
+      // =========================================================================
+      function switchTab(tabName) {
+        activeTab = tabName;
+        ['daily', 'history', 'sync'].forEach((t) => {
+          const section = document.getElementById(`tab-${t}`);
+          if (section) {
+            section.classList.toggle('hidden', t !== tabName);
+          }
+        });
+
+        document.querySelectorAll('.nav-tab').forEach((btn) => {
+          const isCurrent = btn.dataset.tab === tabName;
+          if (isCurrent) {
+            btn.style.background = 'var(--accent-primary)';
+            btn.style.color = '#ffffff';
+          } else {
+            btn.style.background = 'transparent';
+            btn.style.color = 'var(--text-primary)';
+          }
+        });
+
+        if (tabName === 'daily') renderDailyView();
+        if (tabName === 'history') renderHistoryView();
+        if (tabName === 'sync') {
+          document.getElementById('syncCodeBox').value = encodeSyncPayload();
+        }
+      }
+
+      function bindEvents() {
+        // Tab buttons
+        document.querySelectorAll('.nav-tab').forEach((btn) => {
+          btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+
+        // Theme & Dark/Normal Mode
+        document.getElementById('themeSelect').addEventListener('change', (e) => {
+          prefs.theme = e.target.value;
+          savePrefs();
+          applyThemeAndMode();
+        });
+
+        document.getElementById('modeToggleBtn').addEventListener('click', () => {
+          prefs.mode = prefs.mode === 'dark' ? 'light' : 'dark';
+          savePrefs();
+          applyThemeAndMode();
+        });
+
+        // Date navigation
+        document.getElementById('prevDayBtn').addEventListener('click', () => {
+          const idx = ALL_DATES.indexOf(selectedDate);
+          if (idx > 0) {
+            selectedDate = ALL_DATES[idx - 1];
+            renderDailyView();
+          }
+        });
+
+        document.getElementById('nextDayBtn').addEventListener('click', () => {
+          const idx = ALL_DATES.indexOf(selectedDate);
+          if (idx < ALL_DATES.length - 1) {
+            selectedDate = ALL_DATES[idx + 1];
+            renderDailyView();
+          }
+        });
+
+        document.getElementById('jumpTodayBtn').addEventListener('click', () => {
+          selectedDate = getInitialSelectedDate();
+          renderDailyView();
+          showToast(`Jumped to ${formatShortDate(selectedDate)}`, '📅');
+        });
+
+        const datePicker = document.getElementById('datePickerInput');
+        document.getElementById('openCalendarPickerBtn').addEventListener('click', () => {
+          if (datePicker.showPicker) {
+            datePicker.showPicker();
+          } else {
+            datePicker.click();
+          }
+        });
+
+        datePicker.addEventListener('change', (e) => {
+          selectedDate = clampDate(e.target.value);
+          renderDailyView();
+        });
+
+        // Undo & Clear Study / Revision buttons
+        document.getElementById('undoLastStudyBtn').addEventListener('click', () => {
+          const entry = getEntry(selectedDate);
+          if (entry.study.length > 0) {
+            removeStudyAtIndex(entry.study.length - 1);
+          }
+        });
+
+        document.getElementById('clearStudyBtn').addEventListener('click', () => {
+          const entry = getEntry(selectedDate);
+          entry.study = [];
+          setEntry(selectedDate, entry);
+          renderDailyView();
+          showToast('Cleared study log for this date', '🧹');
+        });
+
+        document.getElementById('undoLastReviseBtn').addEventListener('click', () => {
+          const entry = getEntry(selectedDate);
+          if (entry.revise.length > 0) {
+            removeReviseAtIndex(entry.revise.length - 1);
+          }
+        });
+
+        document.getElementById('clearReviseBtn').addEventListener('click', () => {
+          const entry = getEntry(selectedDate);
+          entry.revise = [];
+          setEntry(selectedDate, entry);
+          renderDailyView();
+          showToast('Cleared revision log for this date', '🧹');
+        });
+
+        // Auto-save Remarks
+        let remarksSaveTimer = null;
+        document.getElementById('remarksInput').addEventListener('input', (e) => {
+          const hint = document.getElementById('remarksSavedHint');
+          hint.textContent = 'Saving...';
+          clearTimeout(remarksSaveTimer);
+          remarksSaveTimer = setTimeout(() => {
+            const entry = getEntry(selectedDate);
+            entry.remarks = e.target.value;
+            setEntry(selectedDate, entry);
+            renderDateStrip();
+            renderRemarksAndDelete();
+            hint.textContent = 'Saved ✓';
+          }, 250);
+        });
+
+        // Delete Day's Entry
+        document.getElementById('deleteDayEntryBtn').addEventListener('click', () => {
+          openConfirm(
+            'Delete Day Entry?',
+            `Are you sure you want to delete all logged subjects and remarks for ${formatDisplayDate(selectedDate)}?`,
+            () => {
+              delete logs[selectedDate];
+              saveLogs();
+              renderDailyView();
+              showToast('Day entry deleted', '🗑️');
+            }
+          );
+        });
+
+        // History filter
+        document.getElementById('logFilterSelect').addEventListener('change', renderHistoryView);
+
+        // Sync & Export Buttons
+        document.getElementById('copySyncCodeBtn').addEventListener('click', () => {
+          const code = encodeSyncPayload();
+          copyToClipboardReliable(code);
+          showToast('Sync code copied! Paste on iPhone/Laptop.', '📋');
+        });
+
+        document.getElementById('pasteAndSyncBtn').addEventListener('click', async () => {
+          try {
+            if (navigator.clipboard && navigator.clipboard.readText) {
+              const text = await navigator.clipboard.readText();
+              document.getElementById('syncCodeBox').value = text;
+              const incoming = decodeSyncPayload(text);
+              applySyncLogs(incoming, 'merge');
+            } else {
+              throw new Error('Clipboard read blocked');
+            }
+          } catch (err) {
+            showToast('Paste into the box below & tap Apply Sync', '📋');
+            document.getElementById('syncCodeBox').focus();
+          }
+        });
+
+        document.getElementById('applyManualSyncBtn').addEventListener('click', () => {
+          try {
+            const incoming = decodeSyncPayload(document.getElementById('syncCodeBox').value);
+            applySyncLogs(incoming, 'merge');
+          } catch (err) {
+            showToast(err.message || 'Invalid sync code', '⚠️');
+          }
+        });
+
+        document.getElementById('overwriteSyncBtn').addEventListener('click', () => {
+          try {
+            const incoming = decodeSyncPayload(document.getElementById('syncCodeBox').value);
+            openConfirm(
+              'Replace All Local Data?',
+              'This will overwrite all logs on this device with the pasted sync code.',
+              () => applySyncLogs(incoming, 'replace')
+            );
+          } catch (err) {
+            showToast(err.message || 'Invalid sync code', '⚠️');
+          }
+        });
+
+        document.getElementById('exportCsvBtn').addEventListener('click', exportCSV);
+        document.getElementById('exportJsonBtn').addEventListener('click', exportJSON);
+        document.getElementById('copyTextReportBtn').addEventListener('click', copyTextSummary);
+
+        document.getElementById('resetAllDataBtn').addEventListener('click', () => {
+          openConfirm(
+            'Reset All Tracker Data?',
+            'This permanently deletes all logged dates on this browser. Export a backup first if needed.',
+            () => {
+              logs = {};
+              saveLogs();
+              renderDailyView();
+              if (activeTab === 'history') renderHistoryView();
+              showToast('All data cleared', '🗑️');
+            }
+          );
+        });
+
+        // Confirm Modal Buttons
+        document.getElementById('confirmCancelBtn').addEventListener('click', closeConfirm);
+        document.getElementById('confirmOkBtn').addEventListener('click', () => {
+          if (typeof confirmCallback === 'function') confirmCallback();
+          closeConfirm();
+        });
+      }
+
+      // =========================================================================
+      // 11. INITIALIZATION
+      // =========================================================================
+      window.addEventListener('DOMContentLoaded', () => {
+        applyThemeAndMode();
+        renderColorLegend();
+        bindEvents();
+        switchTab('daily');
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+      });
+    })();
+  </script>
+</body>
+</html>
